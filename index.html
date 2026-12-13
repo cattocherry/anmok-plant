@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>식물 처방전 · 디자인안목</title>
+<meta name="claude:search" content="디자인안목 식물 처방전은 식물의 증상을 검색하면 원인 확인과 오늘 할 일을 알려주는 고객용 식물 관리 안내 페이지입니다. 잎이 노랗게 변함, 잎끝 마름, 깍지벌레, 응애, 뿌리파리, 냉해, 잔디·소나무 갈변 등 21가지 증상과 식물 12종의 기본 관리, 계절 관리 팁이 있습니다. 바랜 종이 위에 눌러 말린 식물 표본처럼 그린 증상 그림, 테이프, 점선 기입란이 있는 빈티지 식물 표본 시트 디자인입니다.">
+<meta name="description" content="잎이 노래졌어요, 하얀 벌레가 생겼어요. 증상을 검색하면 원인과 오늘 할 일을 바로 알려드려요. 디자인안목 식물 처방전.">
+<meta name="theme-color" content="#eee4cd">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="디자인안목">
+<meta property="og:title" content="식물 처방전 · 디자인안목">
+<meta property="og:description" content="증상을 검색하면 원인과 오늘 할 일을 바로 알려드려요.">
+<meta property="og:image" content="/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:ital@0;1&family=Alegreya+SC:wght@500&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, quiet and bookish: a garden studio's aftercare kept like a herbarium
+   IDEA a printed herbarium specimen sheet: aged paper, ruled frames, dotted fill-in lines, pressed plants under tape
+   PICTURE each symptom drawn as a pressed, taped specimen in its true muted colours; a pressed sprig on the cover sheet
+   COLOUR aged paper ground, sepia-black ink, the plants' own sage, ochre and rust; one rust stamp for urgent cases
+   TYPE Gowun Batang for all Korean, Alegreya italic and small caps for specimen numbers and Latin names
+   LAYOUT framed cover sheet with search, specimen card index, framed season notes, specimen labels; phone 2-up cards */
+:root{color-scheme:light;--paper:#eee4cd;--card:#f4ecda;--ink:#2a251f;--mut:#6e6250;--dot:#9b8b70;--rust:#8e3b24;--tape:rgba(249,244,229,.86);--bg:var(--card);--noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--paper) var(--noise);color:var(--ink);font:16px/1.75 "Gowun Batang",serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+.band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3,h4{font-family:"Gowun Batang",serif;font-weight:700;line-height:1.25;margin:0;text-wrap:balance}
+h2{font-size:clamp(23px,2.8vw,28px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+.lat{font-family:"Alegreya",Georgia,serif;font-style:italic;color:var(--mut)}
+.sc{font-family:"Alegreya SC",Georgia,serif;font-weight:500;letter-spacing:.06em}
+.frame{border:1.5px solid var(--ink);background:var(--card) var(--noise);box-shadow:0 1px 0 rgba(60,40,20,.08),0 10px 30px -18px rgba(60,40,20,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:15px;color:var(--mut);margin-bottom:10px;flex-wrap:wrap}
+.meta b{color:var(--ink);font-weight:700}
+.hero{display:grid;gap:26px;padding:clamp(22px,4vw,46px)}
+@media(min-width:880px){.hero{grid-template-columns:minmax(0,1fr) 250px;column-gap:56px}}
+.ht{display:grid;gap:16px;align-content:center}
+.hero h1{font-size:clamp(40px,6vw,62px);line-height:1.08;letter-spacing:-.01em}
+.hero .lat{font-size:clamp(19px,2.2vw,23px);margin-top:-8px}
+.lede{margin:0;color:var(--mut);max-width:30em;font-size:17px}
+.sb{display:flex;align-items:center;gap:12px;border-bottom:2px dotted var(--ink);max-width:640px;margin-top:6px}
+.sb label{font-size:15px;color:var(--mut);flex:none}
+.sb input{flex:1;border:0;border-radius:0;outline:0;background:transparent;color:var(--ink);font:inherit;font-size:clamp(18px,2.2vw,21px);padding:12px 0;-webkit-appearance:none;appearance:none}
+.sb input::placeholder{color:var(--dot);font-style:italic}
+.sb input::-webkit-search-cancel-button{display:none}
+.sb button{border:0;background:none;color:var(--mut);font-size:15px;min-height:44px;padding:0 4px}
+.sb:focus-within{border-bottom-style:solid}
+.qk{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;font-size:15px}
+.qk span{color:var(--mut)}
+.qk button{border:0;background:none;padding:8px 0;min-height:44px;text-decoration:underline dotted var(--dot);text-underline-offset:5px}
+.qk button:hover{text-decoration-color:var(--ink)}
+.hf{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:end;border-top:1px solid var(--ink);padding-top:16px}
+.hf svg{width:100%;height:auto;display:block}
+@media(min-width:880px){.hf{grid-template-columns:1fr;border-top:0;padding-top:0;align-content:end}}
+.lbl{margin:0;display:grid;gap:4px;font-size:14px}
+.lbl div{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline}
+.lbl div::after{content:"";grid-column:2;grid-row:1;border-bottom:1.5px dotted var(--dot);margin:0 6px .4em}
+.lbl dt{grid-column:1;color:var(--mut)}
+.lbl dd{grid-column:3;margin:0;white-space:nowrap}
+</style>
+<header class="band" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="meta"><b>디자인안목</b><span class="sc">Botanical Prescription</span><span class="sc" id="no">No.</span></div>
+    <div class="frame hero">
+      <div class="ht">
+        <h1>식물 처방전</h1>
+        <p class="lat">Plant Prescription</p>
+        <p class="lede">지금 보이는 증상을 적어 보세요. 원인 확인부터 오늘 할 일까지 바로 알려드려요.</p>
+        <form class="sb" id="sf" role="search">
+          <label for="q">증상</label>
+          <input id="q" type="search" enterkeyhint="search" autocomplete="off" placeholder="잎이 노래져요, 하얀 벌레, 몬스테라">
+          <button type="button" id="clr" hidden>지우기</button>
+        </form>
+        <div class="qk" id="qk"><span>자주 찾는 증상</span><button type="button">잎이 노래요</button><button type="button">잎끝이 타요</button><button type="button">하얀 벌레</button><button type="button">날파리</button><button type="button">잎이 떨어져요</button><button type="button">추위 피해</button></div>
+      </div>
+      <div class="hf">
+        <div id="fig" aria-hidden="true"></div>
+        <dl class="lbl">
+          <div><dt>작성</dt><dd>디자인안목</dd></div>
+          <div><dt>수록</dt><dd>증상 21 · 식물 12</dd></div>
+          <div><dt>기준</dt><dd id="lm">이번 달</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+.sec{display:flex;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:6px}
+.sec .lat{font-size:18px}
+.sec .cnt{margin-left:auto;color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:22px;overflow-x:auto;margin:4px 0 18px;scrollbar-width:none;border-bottom:1px solid var(--ink)}
+.tabs button{flex:none;border:0;background:none;padding:10px 0;min-height:44px;font-size:15px;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button span{font-family:"Alegreya",serif;font-size:13px;margin-left:3px}
+.tabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px}
+.sx{position:relative;display:flex;flex-direction:column;text-align:left;background:var(--card) var(--noise);border:1px solid var(--ink);padding:10px 14px 14px;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.sx:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 10px 18px -10px rgba(60,40,20,.45)}
+.sxh{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-bottom:1px solid var(--ink);padding-bottom:5px}
+.ill{position:relative;display:grid;place-items:center;height:124px;margin:8px 0 6px}
+.ill svg{width:100px;height:100px;filter:drop-shadow(0 1px 1px rgba(60,40,20,.18))}
+.ill::before,.ill::after{content:"";position:absolute;width:32px;height:11px;background:var(--tape);box-shadow:0 1px 1.5px rgba(60,40,20,.16)}
+.ill::before{left:calc(50% - 58px);top:18px;transform:rotate(-30deg)}
+.ill::after{right:calc(50% - 58px);bottom:14px;transform:rotate(-30deg)}
+.sx b{font-weight:700;font-size:16px;line-height:1.45}
+.sx small{color:var(--mut);font-size:14px;line-height:1.5;margin-top:2px}
+.u{display:inline-flex;align-items:center;gap:3px;font-size:13px;color:var(--mut);margin-top:auto;padding-top:10px;white-space:nowrap}
+.u i{width:6px;height:6px;border-radius:50%;border:1px solid currentColor}
+.u i.on{background:currentColor}
+.u em{font-style:normal;margin-left:6px}
+.u.u2{color:var(--ink);font-weight:700}
+.stamp{position:absolute;top:4px;right:2px;border:1.5px solid var(--rust);color:var(--rust);font-weight:700;font-size:13px;line-height:1.5;padding:0 7px;transform:rotate(9deg);border-radius:3px;opacity:.9}
+#pr{margin:0 0 18px}
+.empty{padding:26px;display:grid;gap:10px;justify-items:start}
+.empty p{margin:0;color:var(--mut);max-width:36em}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.sx{padding:8px 10px 12px}.ill{height:96px}.ill svg{width:76px;height:76px}.ill::before,.ill::after{width:26px;height:9px}.ill::before{left:calc(50% - 46px);top:12px}.ill::after{right:calc(50% - 46px);bottom:10px}.sx b{font-size:15px}.sx small{display:none}.u em{margin-left:4px}}
+</style>
+<main class="band" id="res">
+  <div class="wrap">
+    <div class="sec"><h2 id="rt">증상으로 찾기</h2><span class="lat">Index of Symptoms</span><span class="cnt" id="rc"></span></div>
+    <div class="tabs" id="tabs" role="group" aria-label="부위별 보기"></div>
+    <div class="pg" id="pr" hidden></div>
+    <div class="grid" id="grid"></div>
+    <div class="frame empty" id="emp" hidden>
+      <h3>비슷한 증상을 찾지 못했어요</h3>
+      <p>다른 말로 바꿔 검색해 보세요. 예를 들어 ‘누래요’, ‘시들어요’, ‘점이 생겼어요’처럼요. 그래도 없다면 사진과 함께 바로 문의해 주세요.</p>
+      <button class="cp" type="button" data-msg="">문의 메시지 복사</button>
+    </div>
+  </div>
+</main>
+
+<style>
+.two{display:grid;gap:clamp(24px,4vw,56px);padding:clamp(22px,4vw,40px)}
+@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}}
+.two h2{font-size:clamp(21px,2.4vw,25px)}
+.two .lat{display:block;font-size:17px;margin:0 0 12px}
+.ssn ul{list-style:none;margin:0;padding:0}
+.ssn li{padding:9px 0;border-bottom:1.5px dotted var(--dot)}
+.wt ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.wt li{display:grid;gap:4px;align-content:start}
+.wt svg{width:64px;height:64px}
+.wt b{font-weight:700}
+.wt span{font-size:14px;color:var(--mut);line-height:1.6}
+@media(max-width:560px){.wt ol{grid-template-columns:1fr;gap:0}.wt li{grid-template-columns:52px minmax(0,1fr);column-gap:14px;row-gap:0;padding:10px 0;border-bottom:1.5px dotted var(--dot)}.wt li svg{grid-row:span 2;width:52px;height:52px}}
+</style>
+<section class="band" style="padding-top:0">
+  <div class="wrap frame two">
+    <div class="ssn">
+      <h2 id="sT">계절 관리</h2>
+      <span class="lat">Seasonal Notes</span>
+      <ul id="sL"></ul>
+    </div>
+    <div class="wt">
+      <h2>물주기 기본 세 가지</h2>
+      <span class="lat">On Watering</span>
+      <ol id="wL"></ol>
+    </div>
+  </div>
+</section>
+
+<style>
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.pc{background:var(--card) var(--noise);border:1px solid var(--ink);padding:14px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.pch{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);border-bottom:1px solid var(--ink);padding-bottom:5px}
+.pc h3{font-size:22px;margin-top:4px}
+.pc .lat{font-size:17px;margin-top:-8px}
+.pc dl{margin:0;display:grid;gap:2px}
+.pc dl div{display:grid;grid-template-columns:2.8em minmax(0,1fr);gap:8px}
+.pc dt{color:var(--mut);font-size:15px;line-height:28px}
+.pc dd{margin:0;font-size:15px;line-height:28px;background-image:radial-gradient(circle,var(--dot) .75px,transparent 1.1px);background-size:5px 28px;background-position:0 24px}
+.pc>p{margin:0;font-size:15px;color:var(--mut);line-height:1.7}
+.rl{display:flex;flex-wrap:wrap;gap:0 14px;align-items:baseline;margin-top:auto;font-size:14px;border-top:1px solid var(--ink);padding-top:8px}
+.rl>span:first-child{color:var(--mut);width:100%;font-size:13px}
+.lk{border:0;background:none;padding:2px 0;text-decoration:underline dotted var(--dot);text-underline-offset:4px;font-size:inherit;text-align:left;color:inherit}
+.lk:hover{text-decoration-color:var(--ink)}
+</style>
+<section class="band" id="plants" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec"><h2>식물별 기본 관리</h2><span class="lat">Specimen Labels</span><span class="cnt">자주 찾는 실내·정원 식물</span></div>
+    <div class="pg" id="pg" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<style>
+.ft{padding-top:0;font-size:14px;color:var(--mut);text-align:center}
+.ft .wrap{display:grid;gap:6px;justify-items:center;border-top:1.5px solid var(--ink);padding-top:22px}
+.ft b{font-size:17px;color:var(--ink)}
+.ft p{margin:0;max-width:44em}
+</style>
+<footer class="band ft">
+  <div class="wrap">
+    <b>디자인안목</b>
+    <span class="sc">Design Anmok · Botanical Prescription</span>
+    <p>이 안내는 일반적인 관리 기준이에요. 식물 상태와 설치 환경에 따라 처치가 달라질 수 있으니, 낫지 않거나 번지면 사진과 함께 관리 담당자에게 문의해 주세요.</p>
+    <p>약제는 반드시 제품 라벨의 희석 배수와 사용법을 지키고, 아이와 반려동물 손이 닿지 않는 곳에 보관해 주세요.</p>
+  </div>
+</footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:rgb(42 34 24/.42);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.sh{background:var(--card) var(--noise);width:min(700px,100%);max-height:92%;overflow-y:auto;border:1.5px solid var(--ink);border-bottom:0;border-radius:10px 10px 0 0;transform:translateY(24px);transition:transform .25s;overscroll-behavior:contain;padding:0 clamp(18px,4vw,34px) calc(24px + env(safe-area-inset-bottom,0px))}
+.ov.on .sh{transform:none}
+@media(min-width:760px){.ov{align-items:center;padding:24px}.sh{border-radius:2px;border-bottom:1.5px solid var(--ink);max-height:90%}}
+.shd{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 8px;border-bottom:1.5px solid var(--ink);font-size:14px;color:var(--mut);position:sticky;top:0;background:var(--card) var(--noise);z-index:2}
+.x{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;margin-right:-12px;color:var(--ink)}
+.x svg{width:18px;height:18px}
+.shh{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;padding:20px 0 14px}
+.shh .ill{height:132px;margin:0;border:1px solid var(--ink)}
+.shh .ill svg{width:104px;height:104px}
+.shh h3{font-size:clamp(23px,3.6vw,28px)}
+.ss{margin:4px 0 0;color:var(--mut);font-size:15px}
+.shh .stamp{position:static;display:inline-block;margin:8px 0 0 10px;transform:rotate(-4deg)}
+@media(max-width:480px){.shh{grid-template-columns:96px minmax(0,1fr);gap:14px}.shh .ill{height:96px}.shh .ill svg{width:76px;height:76px}}
+.nt{margin:0 0 6px;padding:10px 14px;border:1px dashed var(--dot);font-size:15px}
+.rh2{display:flex;align-items:center;gap:12px;margin:20px 0 8px;font-size:16px}
+.rh2::before,.rh2::after{content:"";flex:1;border-top:1px solid var(--ink)}
+.rh2 .lat{font-size:15px}
+.ck{display:grid}
+.ck>div{padding:9px 0;border-bottom:1.5px dotted var(--dot)}
+.ck span{display:block}
+.ck b{display:block;font-weight:400;color:var(--mut);font-size:15px}
+.ck b::before{content:"→ "}
+.st{margin:0;padding:0;list-style:none;counter-reset:n;display:grid}
+.st li{counter-increment:n;display:grid;grid-template-columns:1.8em minmax(0,1fr);padding:8px 0;border-bottom:1.5px dotted var(--dot)}
+.st li::before{content:counter(n) ".";font-family:"Alegreya",serif;color:var(--mut)}
+.pv{margin:0;padding-left:1.1em;display:grid;gap:4px}
+.esc{padding:10px 14px;border:1.5px solid var(--rust);color:var(--rust)}
+.esc .lk{color:var(--rust)}
+.act{display:grid;gap:10px;justify-items:start;padding-top:20px;margin-top:20px;border-top:1.5px solid var(--ink)}
+.act p{margin:0;font-size:14px;color:var(--mut)}
+.cp{border:1.5px solid var(--ink);background:var(--ink);color:var(--card);padding:0 22px;min-height:48px;font-size:15px;font-weight:700;transition:background .15s,color .15s}
+.cp:hover{background:transparent;color:var(--ink)}
+textarea{width:100%;font:inherit;font-size:16px;border:1px solid var(--ink);padding:10px;background:var(--paper);color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translate(-50%,16px);background:var(--ink);color:var(--card);padding:12px 18px;font-size:15px;z-index:30;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;width:max-content;max-width:calc(100% - 32px)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="ov" id="ov" aria-hidden="true"><div class="sh" id="sh" role="dialog" aria-modal="true" aria-labelledby="shT"></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* ---------- 증상 데이터 ---------- */
+const SX=[
+{id:'yellow-leaves',ic:'yellow',k:'잎',u:1,t:'잎이 노랗게 변해요',s:'아래 잎부터, 또는 전체적으로',kw:'노랗 노란 노래 누렇 누런 누래 황변 색이변 잎색',
+ c:[['흙이 며칠째 축축해요','과습이에요. 가장 흔한 원인으로, 뿌리가 숨을 못 쉬어요'],['맨 아래 잎 한두 장만 노래요','자연스러운 노화예요. 걱정하지 않아도 돼요'],['창에서 먼 어두운 곳이에요','빛이 부족해요'],['1년 넘게 분갈이·비료가 없었어요','양분이 부족해요 (오래된 잎부터 노래져요)']],
+ a:['손가락을 흙에 2~3cm 넣어 촉촉한지 확인해요','젖어 있으면 겉흙이 마를 때까지 물을 멈춰요','받침이나 커버 화분에 고인 물은 바로 버려요','노래진 잎은 다시 초록이 되지 않아요. 잎자루째 깨끗이 잘라내요','창가 1~2m 안쪽 밝은 곳으로 옮겨요 (직사광은 피해요)'],
+ p:['물은 날짜가 아니라 흙이 마른 걸 보고 줘요','줄 땐 화분 밑으로 흘러나올 만큼 흠뻑, 받침물은 30분 안에 버려요'],
+ e:'윗잎과 새잎까지 번지거나 줄기 밑동이 물렁하면 뿌리 문제일 수 있어요. {root-rot} 항목도 확인해 주세요'},
+{id:'brown-tips',ic:'tips',k:'잎',u:0,t:'잎 끝이 갈색으로 말라요',s:'잎끝·가장자리가 바삭하게 타요',kw:'갈색 잎끝 끝이 마름 마른 말라 타 탄 바삭 가장자리 건조',
+ c:[['난방이나 에어컨을 오래 틀어요','공기가 건조해요 (겨울에 가장 흔해요)'],['물을 잊었다가 몰아서 줘요','물주기가 불규칙해요'],['흙 표면·화분 테두리에 하얀 결정이 있어요','비료 성분이 쌓였어요 (염류 집적)'],['난방기·에어컨 바람이 바로 닿아요','바람에 잎이 계속 말라요']],
+ a:['갈색 부분만 잎 모양을 따라 비스듬히 잘라요. 갈색 테두리를 아주 얇게 남기면 초록 부분이 다시 타지 않아요','난방기·에어컨 바람이 닿지 않는 곳으로 옮겨요','가습기나 물 담은 그릇을 근처에 두어 습도를 올려요','하얀 결정이 보이면 화분 밑으로 물이 충분히 흘러나오도록 2~3번 흠뻑 부어 씻어내요'],
+ p:['실내 습도 40~60%를 목표로 해요','비료는 봄~가을에만, 표기보다 묽게 줘요'],
+ e:'잎 뒷면에 작은 점이나 가는 거미줄이 보이면 {spider-mites} 피해일 수 있어요'},
+{id:'wilting',ic:'droop',k:'잎',u:1,t:'잎이 축 처지고 시들어요',s:'흙이 말랐는지 젖었는지부터 확인해요',kw:'처짐 처져 처지 쳐져 쳐지 시들 시든 축 힘이없 늘어',
+ c:[['흙이 바싹 말라 화분이 가벼워요','물이 부족해요'],['흙이 젖어 있는데도 처져요','과습으로 뿌리가 상했을 수 있어요'],['최근 분갈이·이사를 했어요','환경이 바뀌어 몸살 중이에요'],['한낮 볕이 강하고 더운 곳이에요','고온에 잠시 처졌어요']],
+ a:['흙을 만져 말랐는지 젖었는지 확인해요. 원인이 정반대예요','말랐다면 화분 밑으로 흘러나올 때까지 흠뻑 줘요','흙이 너무 말라 물이 겉돌면 물 받은 대야에 화분을 20~30분 담가 아래로 흡수시켜요','젖어 있는데 처지면 물을 멈추고 {root-rot} 항목을 확인해요','하루 이틀은 직사광을 피한 밝은 곳에서 쉬게 해요'],
+ p:['물 준 직후와 마른 뒤의 화분 무게를 익혀 두면 실수가 줄어요'],
+ e:'물을 주고 하루가 지나도 회복되지 않으면 뿌리 상태 확인이 필요해요'},
+{id:'root-rot',ic:'rot',k:'줄기·뿌리',u:2,t:'줄기 밑동이 물렁하고 냄새가 나요',s:'뿌리 썩음 의심',kw:'밑동 물렁 물러 무름 냄새 썩 썩음 썩어 뿌리 검게 흐물 쉰내',
+ c:[['흙이 계속 젖어 있고 쉰 냄새가 나요','과습으로 뿌리가 썩고 있어요'],['구멍 없는 커버 화분 안에 물이 고여 있어요','고인 물에 뿌리가 잠겼어요'],['겨울에도 평소처럼 물을 줬어요','추위로 뿌리 활동이 줄었는데 물은 그대로였어요']],
+ a:['물주기를 바로 멈춰요','커버 화분 안에 고인 물을 모두 버려요','작은 화분은 뽑아서 뿌리를 확인해요. 흰색·단단하면 건강하고, 검고 물컹하면 썩은 뿌리예요','썩은 뿌리는 깨끗한 가위로 잘라내고, 물 빠짐 좋은 새 흙에 같은 크기나 한 치수 작은 화분으로 옮겨 심어요','옮겨 심은 직후 물은 가볍게 한 번만 주고, 이후엔 겉흙이 마를 때까지 기다려요','대형 식물은 무리해서 뽑지 말고 사진과 함께 문의해 주세요'],
+ p:['커버 화분을 쓴다면 물 준 뒤 30분 안에 고인 물을 꼭 버려요','겨울에는 물 간격을 평소보다 길게 잡아요'],
+ e:'밑동 줄기까지 물러졌다면 뿌리 손질만으로는 살리기 어려워요. 건강한 윗부분을 살리는 작업이 필요하니 바로 문의해 주세요'},
+{id:'leaf-spots',ic:'spots',k:'잎',u:1,t:'잎에 갈색·검은 반점이 생겨요',s:'번지는지 꼭 지켜봐요',kw:'반점 점 얼룩 갈색점 검은점 검은 동그란 테두리 병 무늬',
+ c:[['반점 둘레에 노란 테두리가 있어요','세균·곰팡이성 잎 반점병이에요'],['잎에 분무를 자주 하거나 바람이 안 통해요','잎이 오래 젖어 있어 병이 생겼어요'],['햇볕 받는 쪽 잎에만 마른 얼룩이 있어요','{sunburn}일 수 있어요']],
+ a:['반점 난 잎은 잘라서 일반 쓰레기로 버려요 (흙 위에 두지 않아요)','당분간 잎에 분무하지 말고 물은 흙에만 줘요','창문을 열거나 선풍기를 약하게 틀어 통풍을 도와요','계속 번지면 원예용 살균제를 라벨 사용법대로 뿌려요','쓴 가위는 소독용 알코올로 닦아 다른 식물로 옮기지 않게 해요'],
+ p:['식물끼리 너무 붙여 두지 않아요','물은 아침에 줘서 밤까지 젖어 있지 않게 해요'],
+ e:'새잎까지 반점이 생기거나 줄기에도 검은 무늬가 번지면 문의해 주세요'},
+{id:'sunburn',ic:'burn',k:'잎',u:0,t:'잎이 하얗게·누렇게 탔어요',s:'햇볕 화상 (일소)',kw:'탔 타버 하얗 바래 화상 일소 햇볕 햇빛 직사광 탈색',
+ c:[['최근 더 밝은 곳이나 실외로 옮겼어요','갑자기 강한 빛을 받아 데었어요'],['여름 오후 볕이 유리창을 지나 바로 닿아요','유리창 너머 직사광은 생각보다 강해요']],
+ a:['직사광이 닿지 않는 밝은 곳, 얇은 커튼 너머로 옮겨요','탄 부분은 회복되지 않아요. 면적이 작으면 그대로 두고, 보기 싫으면 잘라내요','더 밝은 곳으로 옮길 땐 1~2주에 걸쳐 조금씩 자리를 옮겨 적응시켜요'],
+ p:['실내 식물을 밖에 내놓을 땐 그늘부터 시작해요']},
+{id:'mealybugs',ic:'mealy',k:'벌레',u:1,t:'하얀 솜 같은 벌레가 붙어 있어요',s:'깍지벌레 (솜깍지)',kw:'하얀 흰 솜 솜뭉치 벌레 깍지 깍지벌레 딱지 잎겨드랑이 껍질',
+ c:[['잎겨드랑이·줄기 틈에 하얀 솜뭉치가 있어요','솜깍지벌레예요'],['줄기에 갈색 딱지가 붙어 손톱으로 떼어져요','깍지벌레(껍질형)예요'],['잎이 끈적이고 바닥이 끈끈해요','벌레가 내놓은 분비물(감로)이에요']],
+ a:['다른 식물에 옮기 전에 따로 떨어뜨려 둬요','면봉에 소독용 알코올을 묻혀 하나씩 닦아내요','줄기 틈은 부드러운 칫솔로 살살 털어내요','욕실에서 잎 앞뒤를 샤워기로 씻어요','많이 퍼졌다면 원예용 침투이행성 살충제를 라벨 사용법대로 써요','숨은 알이 다시 깨어나니 7일 간격으로 2~3번 반복해요'],
+ p:['물 줄 때 잎 뒷면과 잎겨드랑이를 한 번씩 살펴요','새로 들인 식물은 1~2주 따로 두고 지켜봐요'],
+ e:'대형 식물 전체로 퍼졌다면 전문 방제가 필요할 수 있어요'},
+{id:'spider-mites',ic:'mite',k:'벌레',u:1,t:'잎에 희끗한 점·거미줄이 보여요',s:'응애 (건조할 때 급증)',kw:'거미줄 응애 희끗 하얀점 흰점 점점이 잎뒷면 잎뒤 탈색 붉은 빨간 먼지',
+ c:[['잎 앞면에 바늘로 찍은 듯 작은 흰 점이 많아요','응애가 즙을 빨아먹은 자국이에요'],['잎 뒷면·잎자루에 아주 가는 거미줄이 있어요','응애가 많이 늘었어요'],['난방으로 실내가 건조해요','응애는 건조할 때 빠르게 늘어요']],
+ a:['흰 종이 위에서 잎을 털어 보세요. 움직이는 작은 점이 보이면 응애예요','다른 식물과 떨어뜨려 둬요','샤워기로 잎 뒷면을 중심으로 세게 씻어내요','응애 전용 살비제를 라벨 사용법대로 써요 (일반 살충제는 잘 듣지 않아요)','5~7일 간격으로 2~3번 반복해요'],
+ p:['겨울엔 가습으로 습도를 올려요','한 달에 한 번 잎 샤워를 해 주면 예방에 좋아요'],
+ e:'잎 대부분이 희끗해졌다면 문의해 주세요'},
+{id:'fungus-gnats',ic:'gnat',k:'흙',u:0,t:'흙 위로 작은 날파리가 날아요',s:'뿌리파리 (버섯파리)',kw:'날파리 초파리 날아 날벌레 파리 뿌리파리 흙벌레 모기 벌레',
+ n:'날아다니는 성충은 식물을 해치지 않지만, 흙 속 유충이 어린 뿌리를 갉아요.',
+ c:[['흙이 늘 촉촉해요','뿌리파리는 젖은 흙에 알을 낳아요'],['퇴비·유기질이 많은 흙이에요','유충의 먹이가 많아요']],
+ a:['노란 끈끈이 트랩을 화분에 꽂아 성충을 잡아요','겉흙이 충분히 마를 때까지 물 간격을 늘려요','겉흙 2~3cm를 걷어내고 마사토로 덮어요','심하면 유충용 BT제나 토양용 살충제를 라벨 사용법대로 써요'],
+ p:['물은 겉흙이 마른 뒤에 줘요','마사토 덮기를 유지해요']},
+{id:'sticky-leaves',ic:'sticky',k:'벌레',u:1,t:'잎이 끈적이고 검은 그을음이 껴요',s:'벌레 분비물과 그을음병',kw:'끈적 끈끈 진득 그을음 시커먼 까만 검은막 반짝',
+ c:[['잎 뒷면이나 새순에 작은 벌레가 있어요','진딧물·깍지벌레의 분비물이에요'],['끈적임 위에 검은 막이 생겼어요','분비물에 핀 곰팡이(그을음병)예요']],
+ a:['원인 벌레부터 찾아요. {mealybugs}, {aphids} 항목을 함께 확인해요','미지근한 물에 적신 부드러운 천으로 잎을 닦아내요','벌레를 없애면 그을음은 더 생기지 않아요'],
+ p:['한 달에 한 번 잎 먼지를 닦아 주면 벌레도 빨리 발견해요']},
+{id:'aphids',ic:'aphid',k:'벌레',u:1,t:'새순에 작은 벌레가 모여 있어요',s:'진딧물',kw:'진딧물 새순 새잎 초록벌레 검은벌레 작은벌레 꽃봉오리 개미 오그라',
+ c:[['새순·꽃봉오리에 초록·검은 작은 벌레가 다닥다닥 붙어요','진딧물이에요'],['새잎이 오그라들어요','진딧물이 즙을 빨아먹었어요'],['개미가 줄기를 오르내려요','개미는 진딧물의 단물을 먹으러 와요']],
+ a:['샤워기나 호스 물줄기로 털어내요','적은 양은 테이프로 떼어내요','심한 가지 끝은 잘라내요','반복되면 원예용 살충제를 라벨 사용법대로 써요'],
+ p:['봄·가을 새순이 나올 때 자주 살펴요','비료를 과하게 주지 않아요 (연한 새순이 많아져요)']},
+{id:'leaf-drop',ic:'drop',k:'잎',u:1,t:'잎이 우수수 떨어져요',s:'설치·이사 직후에 흔해요',kw:'떨어 떨어짐 우수수 낙엽 잎떨굼 떨궈 떨굼 빠져',
+ n:'새 공간으로 옮긴 직후 잎을 떨구는 건 환경에 적응하는 과정인 경우가 많아요. 고무나무·떡갈고무나무·벤자민·올리브가 특히 예민해요.',
+ c:[['최근 설치했거나 자리를 옮겼어요','빛·온도가 바뀌어 적응 중이에요'],['현관·창가라 찬바람이 들어요','찬바람·냉기 스트레스예요'],['초록 잎이 그대로 떨어져요','갑작스러운 환경 변화나 냉기 신호예요'],['노래진 뒤 떨어져요','과습이나 빛 부족을 먼저 의심해요']],
+ a:['자리를 자꾸 옮기지 말고 2~3주 그대로 지켜봐요','현관·창문 틈 찬바람과 난방기 바람을 피해요','잎이 줄면 흙도 덜 마르니, 물은 흙을 확인하고 줘요','떨어진 잎은 바로 치워요'],
+ p:['밝고 바람이 직접 닿지 않는 자리를 정해 계속 두세요'],
+ e:'3주가 지나도 계속 떨어지거나 가지 끝이 말라 꺾이면 문의해 주세요'},
+{id:'leggy',ic:'leggy',k:'줄기·뿌리',u:0,t:'줄기만 가늘게 길어져요',s:'웃자람',kw:'웃자 웃자람 길어 가늘 비실 휘어 기울 쓰러 한쪽',
+ c:[['창에서 먼 곳이에요','빛이 부족해요'],['한쪽으로만 기울어요','빛이 드는 방향으로만 자라요'],['비료를 자주 줬어요','양분이 많아 연하게 웃자랐어요']],
+ a:['창가 1~2m 안쪽 밝은 자리로 옮겨요','1~2주마다 화분을 4분의 1바퀴씩 돌려 고르게 자라게 해요','웃자란 줄기는 잎 바로 위 마디에서 잘라 모양을 잡아요 (봄~초여름이 좋아요)','빛이 부족한 공간이면 식물등을 하루 8~12시간 켜요'],
+ p:['자리의 밝기에 맞는 식물을 골라 두세요']},
+{id:'soil-mold',ic:'mold',k:'흙',u:0,t:'흙 위에 하얀 곰팡이가 폈어요',s:'대부분 식물에는 해가 없어요',kw:'곰팡이 하얀 흰 솜털 흙표면 겉흙 균 결정 소금',
+ c:[['솜털처럼 보송하고 문지르면 뭉개져요','곰팡이예요'],['딱딱한 하얀 결정이 화분 테두리에 붙어요','곰팡이가 아니라 물·비료 속 염분이에요'],['물을 자주 주고 바람이 잘 안 통해요','습하고 공기가 고인 환경이에요']],
+ a:['숟가락으로 곰팡이 핀 겉흙을 걷어내요','겉흙이 마를 때까지 물을 멈추고 환기해요','반복되면 겉흙 2~3cm를 새 흙이나 마사토로 바꿔요','하얀 결정이라면 물을 흠뻑 여러 번 흘려 씻어내요'],
+ p:['물 간격을 늘리고 환기를 자주 해요']},
+{id:'cold-damage',ic:'cold',k:'잎',u:2,t:'잎이 검게 데친 것처럼 물러요',s:'냉해 (겨울에 흔해요)',kw:'냉해 얼 얼었 추위 춥 추워 데친 투명 검게 겨울 창가 동해',
+ n:'몬스테라·여인초 같은 관엽식물은 대부분 10℃ 아래에서 피해를 입어요.',
+ c:[['밤에 창가·베란다에 뒀어요','밤 창가는 실내보다 훨씬 추워요'],['현관·문 근처라 찬바람이 들어요','문을 여닫을 때마다 냉기를 맞아요'],['배송·이동 중 찬 공기에 노출됐어요','짧은 시간도 열대 식물에겐 피해가 돼요']],
+ a:['바로 실내 안쪽, 15℃ 이상인 곳으로 옮겨요 (난방기 바로 앞은 피해요)','물러진 잎은 회복되지 않아요. 며칠 지켜본 뒤 확실히 상한 부분만 잘라내요','뿌리 활동이 떨어졌으니 물은 평소보다 줄이고 비료는 주지 않아요'],
+ p:['겨울 밤엔 창에서 30cm 이상 떼어 두거나 커튼 안쪽으로 들여요'],
+ e:'줄기까지 검게 물러졌다면 바로 사진과 함께 문의해 주세요'},
+{id:'leaf-curl',ic:'curl',k:'잎',u:1,t:'잎이 돌돌 말려요',s:'물·온도·벌레를 차례로 확인해요',kw:'말려 말림 돌돌 오그라 쪼그라 오므 뒤틀',
+ c:[['흙이 바싹 말랐어요','물이 부족해 수분을 아끼는 중이에요'],['볕이 강하고 더운 곳이에요','고온에서 증발을 줄이려 말아요'],['잎 뒷면에 작은 벌레·점이 있어요','진딧물·응애 피해예요'],['흙이 젖어 있는데 말려요','뿌리가 상해 물을 못 올려요']],
+ a:['흙 상태부터 확인하고 말랐으면 흠뻑 줘요','직사광과 난방기 바람을 피해요','잎 뒷면에 벌레가 있으면 {aphids}, {spider-mites} 항목대로 처치해요'],
+ p:['물주기 리듬을 일정하게 지켜요']},
+{id:'slow-growth',ic:'pale',k:'줄기·뿌리',u:0,t:'새잎이 작고 색이 연해요',s:'성장이 멈춘 것 같을 때',kw:'새잎 작아 작고 연해 연두 창백 성장 안자 자라지 멈춰 크지 비료 영양 분갈이',
+ n:'겨울엔 대부분 식물이 쉬는 시기라 성장이 멈춘 듯 보이는 게 정상이에요.',
+ c:[['화분 구멍으로 뿌리가 삐져나와요','화분이 작아 뿌리가 꽉 찼어요'],['1년 넘게 비료·분갈이가 없었어요','양분이 부족해요'],['빛이 약한 곳이에요','빛이 부족하면 새잎이 작고 연해요']],
+ a:['봄~가을엔 관엽 전용 액체비료를 표기보다 묽게 2~4주에 한 번 줘요','뿌리가 꽉 찼다면 봄에 한 치수 큰 화분으로 분갈이해요','겨울엔 비료를 쉬고 봄까지 기다려요'],
+ p:['분갈이는 1~2년에 한 번, 봄에 해요']},
+{id:'lawn-yellow',ic:'lawn',k:'정원',u:0,t:'잔디가 누렇게 변했어요',s:'겨울엔 정상, 여름엔 점검',kw:'잔디 누렇 누런 노랗 갈색 말라 패치 둥글게 군데군데',
+ c:[['늦가을~겨울이에요','한국잔디(들잔디·금잔디)는 겨울에 누렇게 쉬어요. 정상이에요'],['봄·가을에 군데군데 둥글게 말라요','병(라지패치 등)일 수 있어요'],['잔디를 당기면 뿌리째 쉽게 들려요','굼벵이가 뿌리를 갉았을 수 있어요'],['한여름 비가 오래 없었어요','물이 부족해요']],
+ a:['겨울 누런 잔디는 봄(4월경)에 다시 초록이 돼요. 밟는 것만 줄여요','생육기 물은 이른 아침에 흙 속까지 젖도록 흠뻑 줘요','저녁 물주기는 병을 부르니 피해요','둥근 패치가 번지거나 뿌리가 들리면 사진과 함께 문의해 주세요'],
+ p:['한 번에 잎 길이의 3분의 1 이하만 깎아요','깎은 잔디는 모아서 치워요']},
+{id:'pine-needles',ic:'pine',k:'정원',u:1,t:'소나무 잎이 누렇게 변해요',s:'가을 묵은잎은 정상이에요',kw:'소나무 솔잎 누렇 갈색 갈변 정원수 침엽 송진',
+ c:[['가을(9~11월)에 가지 안쪽 묵은 잎만 누래요','오래된 잎이 떨어지는 자연 현상이에요'],['옮겨 심은 지 1~2년이 안 됐어요','뿌리가 자리 잡는 중이에요 (활착기)'],['가지 끝 새순까지 누렇거나 갈색이에요','병해충이나 뿌리 문제 신호예요'],['비 온 뒤 물이 고이는 자리예요','소나무는 과습에 아주 약해요']],
+ a:['안쪽 묵은 잎만 누렇다면 털어내거나 자연히 떨어지게 둬요','물이 고이는 곳이면 배수 상태를 살펴요','새순까지 변했다면 약을 임의로 치지 말고 사진과 함께 문의해 주세요'],
+ p:['이식 후 1~2년은 건조할 때 물주기와 수세 관리가 중요해요'],
+ e:'가지 끝이 마르거나 송진이 비정상적으로 흐르면 바로 문의해 주세요'},
+{id:'powdery-mildew',ic:'powdery',k:'정원',u:1,t:'잎에 하얀 가루가 덮였어요',s:'흰가루병',kw:'흰가루 하얀가루 밀가루 가루 분 장미 배롱 수국 단풍',
+ c:[['밀가루를 뿌린 듯 잎 표면이 하얘요','흰가루병이에요'],['나무가 빽빽하고 바람이 안 통해요','통풍이 부족해요'],['낮엔 덥고 밤엔 서늘한 초여름·가을이에요','일교차가 큰 시기에 잘 생겨요']],
+ a:['병든 잎은 따서 정원 밖으로 버려요','안쪽 가지를 솎아 바람길을 만들어요','물은 아침에 뿌리 쪽으로 주고 잎은 적시지 않아요','번지면 원예용 살균제를 라벨 사용법대로 7~10일 간격으로 뿌려요'],
+ p:['가을에 떨어진 잎을 치워 병이 겨울을 나지 않게 해요']},
+{id:'leaf-holes',ic:'holes',k:'정원',u:1,t:'잎에 구멍이 나고 갉아먹혔어요',s:'애벌레·민달팽이',kw:'구멍 갉아 뜯 먹힌 먹었 애벌레 송충 민달팽이 달팽이',
+ c:[['잎에 검은 똥 알갱이가 보여요','애벌레(나방 유충)예요'],['반짝이는 점액 자국이 있어요','민달팽이·달팽이예요 (밤에 활동해요)'],['가장자리가 반달 모양으로 뜯겼어요','잎벌레 같은 곤충의 흔적이에요']],
+ a:['보이는 애벌레는 장갑을 끼고 잡아내요','민달팽이는 해 진 뒤 손전등으로 찾아 잡아요','피해가 크면 애벌레용 BT제 등 원예용 살충제를 라벨 사용법대로 써요'],
+ p:['봄·초여름 새잎 시기에 일주일에 한 번 둘러봐요'],
+ e:'나무 전체 잎이 빠르게 사라지면 방제가 필요하니 문의해 주세요'}
+];
+
+/* ---------- 식물 데이터 ---------- */
+const PL=[
+{n:'몬스테라',w:'실내',names:'몬스테라 몬스',l:'밝은 간접광. 직사광은 잎이 타요',m:'겉흙 2~3cm가 마르면 흠뻑',o:'18~27℃, 10℃ 아래 주의',tip:'빛이 충분해야 잎이 갈라져요. 공중뿌리는 자르지 않아도 돼요.',sx:['yellow-leaves','brown-tips','cold-damage']},
+{n:'여인초·극락조',w:'실내',names:'여인초 극락조 스트렐리치아',l:'아주 밝은 창가',m:'봄~가을 겉흙이 마르면 흠뻑, 겨울엔 간격을 늘려요',o:'18~27℃, 10℃ 아래 주의',tip:'잎이 세로로 찢어지는 건 자연스러운 현상이에요.',sx:['brown-tips','spider-mites','yellow-leaves']},
+{n:'떡갈고무나무',w:'실내',names:'떡갈고무나무 떡갈잎고무나무 떡갈 피쿠스',l:'밝은 간접광, 자리 고정',m:'겉흙 3~5cm가 마르면',o:'16~27℃, 12℃ 아래·찬바람 주의',tip:'자리를 옮기면 잎을 떨구기 쉬워요. 넓은 잎의 먼지를 가끔 닦아 주세요.',sx:['leaf-drop','leaf-spots','cold-damage']},
+{n:'고무나무',w:'실내',names:'고무나무 인도고무나무 벵갈고무나무',l:'밝은 간접광',m:'겉흙 2~3cm가 마르면',o:'15~27℃, 10℃ 아래 주의',tip:'튼튼하지만 과습엔 약해요. 자를 때 나오는 흰 수액은 피부에 닿지 않게 해요.',sx:['leaf-drop','yellow-leaves','mealybugs']},
+{n:'올리브나무',w:'실내',names:'올리브나무 올리브',l:'하루 6시간 이상 직사광',m:'겉흙이 마르면 흠뻑, 통풍 필수',o:'겨울엔 5~15℃의 서늘한 곳도 괜찮아요. 영하는 피해요',tip:'빛이 부족하면 잎을 떨궈요. 집에서 가장 밝은 창가에 두세요.',sx:['leaf-drop','leggy','mealybugs']},
+{n:'아레카야자',w:'실내',names:'아레카야자 아레카 야자',l:'밝은 간접광',m:'겉흙이 마르기 시작하면, 촉촉하게 유지',o:'18~27℃, 10℃ 아래 주의',tip:'건조하면 잎끝이 타고 응애가 생겨요. 가습이 큰 도움이 돼요.',sx:['brown-tips','spider-mites','yellow-leaves']},
+{n:'스투키·산세베리아',w:'실내',names:'스투키 산세베리아 산세',l:'밝은 곳을 좋아하지만 그늘도 버텨요',m:'흙이 완전히 마른 뒤. 봄~가을 2~3주, 겨울엔 한 달 이상',o:'15~30℃, 10℃ 아래 주의',tip:'과습이 가장 큰 적이에요. 잎이 물렁해지면 물을 멈춰요.',sx:['root-rot','cold-damage']},
+{n:'금전수',w:'실내',names:'금전수 zz 자미오쿨카스',l:'밝은 간접광, 그늘도 버텨요',m:'흙이 완전히 마른 뒤 (2~4주)',o:'15~27℃, 10℃ 아래 주의',tip:'땅속 줄기에 물을 저장해요. 물을 아낄수록 건강해요.',sx:['yellow-leaves','root-rot']},
+{n:'스킨답서스',w:'실내',names:'스킨답서스 스킨 포토스',l:'그늘에서도 잘 자라요',m:'겉흙이 마르면. 잎이 살짝 처지면 물 신호',o:'15~27℃, 10℃ 아래 주의',tip:'줄기를 잘라 물에 꽂으면 쉽게 뿌리가 나요.',sx:['wilting','yellow-leaves','leggy']},
+{n:'수국',w:'정원',names:'수국',l:'오전 햇볕, 오후 반그늘',m:'물을 많이 좋아해요. 여름엔 매일 확인',o:'대부분 정원 월동, 어린 나무는 보온',tip:'대부분 품종은 꽃이 진 직후~7월까지만 가지치기해요. 가을에 자르면 이듬해 꽃눈이 잘려요.',sx:['wilting','powdery-mildew','brown-tips']},
+{n:'소나무',w:'정원',names:'소나무 반송 해송 적송 곰솔',l:'햇볕이 잘 드는 곳',m:'과습에 약해요. 물 빠짐이 가장 중요',o:'추위에 강해요',tip:'가을에 안쪽 묵은 잎이 누레지는 건 정상이에요. 새순 정리(순따기)는 5월경이에요.',sx:['pine-needles','leaf-holes']},
+{n:'잔디',w:'정원',names:'잔디 잔디밭 들잔디 금잔디',l:'하루 종일 햇볕',m:'생육기 주 1~2회, 아침에 흠뻑',o:'한국잔디는 겨울에 누렇게 쉬어요',tip:'깎기는 5~9월, 한 번에 길이의 3분의 1 이하로 깎아요.',sx:['lawn-yellow']}
+];
+
+const SEA=[
+{m:[12,1,2],n:'겨울',t:['흙이 마르는 속도가 느려져요. 물 간격을 늘리고, 실온에 둔 물을 오전에 줘요','밤엔 창가에서 30cm 이상 떼거나 커튼 안쪽으로 들여 냉기를 피해요','난방기 바람이 닿지 않게 하고, 가습으로 습도를 40% 이상 지켜요','비료는 봄까지 쉬어요','정원: 눈이 쌓이면 가지를 살살 털어 부러지지 않게 해요']},
+{m:[3,4,5],n:'봄',t:['새잎이 나오면 물 양을 서서히 늘려요','분갈이와 가지치기에 가장 좋은 때예요','비료를 표기보다 묽게 다시 시작해요','실내 식물은 밤 기온이 15℃ 이상일 때 그늘부터 내놓아요','정원: 진딧물이 늘어나는 시기라 새순을 자주 살펴요']},
+{m:[6,7,8],n:'여름',t:['장마철엔 흙이 잘 마르지 않아요. 물 간격을 늘리고 자주 환기해요','한여름 오후 직사광은 얇은 커튼으로 가려요','에어컨 바람이 식물에 바로 닿지 않게 해요','정원 물주기는 이른 아침이나 해 진 뒤에 해요','응애·흰가루병이 잘 생기는 때라 잎 뒷면을 살펴요']},
+{m:[9,10,11],n:'가을',t:['밤 기온이 10℃ 아래로 내려가기 전에 실내로 들여요','물 간격을 조금씩 늘려 겨울을 준비해요','비료는 10월까지만 줘요','소나무 안쪽 묵은 잎이 누레지는 건 자연스러운 현상이에요','정원: 떨어진 잎을 치워 병이 겨울을 나지 않게 해요']}
+];
+
+const LAT={'몬스테라':'Monstera deliciosa','여인초·극락조':'Strelitzia nicolai · S. reginae','떡갈고무나무':'Ficus lyrata','고무나무':'Ficus elastica','올리브나무':'Olea europaea','아레카야자':'Dypsis lutescens','스투키·산세베리아':'Dracaena spp. (Sansevieria)','금전수':'Zamioculcas zamiifolia','스킨답서스':'Epipremnum aureum','수국':'Hydrangea macrophylla','소나무':'Pinus densiflora','잔디':'Zoysia japonica'};
+
+/* ---------- 눌러 말린 표본 그림 (실제 색을 낮춘 톤) ---------- */
+const INK='#3a3128',G='#6f8b5c',GD='#4b6340',W='#f7f2e4';
+const LF='M32 6C46 14 52 31 42 48C38 54 34 57 32 58C30 57 26 54 22 48C12 31 18 14 32 6Z';
+const NS='vector-effect="non-scaling-stroke"';
+const lf=(f=G,v=GD)=>`<path d="${LF}" fill="${f}" stroke="${INK}" stroke-opacity=".6" stroke-width=".9" ${NS}/><path d="M32 12V55" stroke="${v}" stroke-width="1.8" stroke-linecap="round"/><path d="M32 22l-7-5M32 30l-9-5M32 38l-8-4M32 22l7-5M32 30l9-5M32 38l8-4" stroke="${v}" stroke-width="1" stroke-linecap="round" opacity=".7"/>`;
+const sl=(x,y,s,r,f,v)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s}) translate(-32 -32)">${lf(f,v)}</g>`;
+const stem=(d,c='#5f6b45',w=2.6)=>`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
+const pot=(dy=0)=>`<g transform="translate(0 ${dy})" stroke="${INK}" stroke-opacity=".6" stroke-width=".9"><path d="M19 45h26l-3 15H22z" fill="#b8755a"/><path d="M32 45h13l-3 15H32z" fill="#9c5f46" stroke="none"/><rect x="16" y="41" width="32" height="6" rx="1.5" fill="#a5654b"/><ellipse cx="32" cy="42" rx="14" ry="2" fill="#5a4232" stroke="none"/></g>`;
+let seed=7;
+const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const spk=(n,cx,cy,rx,ry,r,f)=>{let o='';for(let i=0;i<n;i++){const a=rnd()*6.283,d=Math.sqrt(rnd());o+=`<circle cx="${(cx+Math.cos(a)*rx*d).toFixed(1)}" cy="${(cy+Math.sin(a)*ry*d).toFixed(1)}" r="${r}" fill="${f}"/>`}return o};
+const fly=(x,y)=>`<ellipse cx="${x-1.5}" cy="${y-2}" rx="1.9" ry="1.1" fill="#c9cfc6" stroke="${INK}" stroke-width=".4"/><ellipse cx="${x+1.5}" cy="${y-2}" rx="1.9" ry="1.1" fill="#c9cfc6" stroke="${INK}" stroke-width=".4"/><ellipse cx="${x}" cy="${y}" rx="2.4" ry="1.5" fill="#2f2a24"/>`;
+const drp=(x,y,f='#7fa6bd')=>`<path d="M${x} ${y}c2.5 3.5 3.5 5.5 3.5 7a3.5 3.5 0 0 1-7 0c0-1.5 1-3.5 3.5-7z" fill="${f}" stroke="${INK}" stroke-opacity=".5" stroke-width=".7"/>`;
+const blade=(x,h,l,c)=>`<path d="M${x} 58Q${x+l*.4} ${58-h*.6} ${x+l} ${58-h}Q${x+2+l*.4} ${58-h*.5} ${x+3.4} 58Z" fill="${c}" stroke="${INK}" stroke-opacity=".35" stroke-width=".5"/>`;
+const IC={
+ yellow:()=>lf('#cfae4e','#9c8136')+'<path d="M24 50C28 55 31 57.5 32 58C33 57.5 36 55 40 50C37 52 34 52.5 32 52C30 52.5 27 52 24 50Z" fill="#8a9a5a"/>',
+ tips:()=>lf()+'<path d="M32 6C39 10 44 15 46.5 21C41 19 36 20 32 23C28 20 23 19 17.5 21C20 15 25 10 32 6Z" fill="#8b5a33" stroke="'+INK+'" stroke-opacity=".5" stroke-width=".6"/>',
+ droop:()=>stem('M32 43C32 28 36 18 42 16')+stem('M32 34C30 27 27 23 22 22','#5f6b45',2.2)+sl(47,29,.55,160,'#7f9468',GD)+sl(17.5,34,.5,-160,'#7f9468',GD)+pot(),
+ rot:()=>stem('M32 43V20','#5f6b45',3.4)+stem('M32 43V31','#3f2a1c',4.4)+sl(25,17,.4,-45,'#a9a14e','#7a7428')+sl(39,17,.4,45,'#a9a14e','#7a7428')+pot()+'<path d="M45 36q3-3 0-6t0-6M50 38q3-3 0-6t0-6" stroke="#8a7a5a" stroke-width="1.4" fill="none" stroke-linecap="round"/>',
+ spots:()=>lf()+[[27,24,3.4],[37,31,2.8],[28,40,3.2],[37,19,2],[35,45,2.2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r+1.5}" fill="#cdb052"/><circle cx="${x}" cy="${y}" r="${r}" fill="#5b3a22"/>`).join(''),
+ burn:()=>lf()+'<path d="M36 17C44 20 46 29 41 34C37 37 33 31 34 26Z" fill="#efe5c4" stroke="#a9874c" stroke-width="1.2"/><path d="M24 32C28 31 30 36 27 39C24 41 21 37 24 32Z" fill="#efe5c4" stroke="#a9874c" stroke-width="1.2"/>',
+ mealy:()=>lf()+[[30,27,3],[33.5,29,2.6],[31,31.5,2.4],[34,40,2.8],[31,42.5,2.2],[27,20,1.8],[38,22,1.6]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${W}" stroke="#a89f88" stroke-width=".7"/>`).join(''),
+ mite:()=>lf()+spk(34,32,32,10,19,.9,'#e6e0c4')+spk(3,33,30,7,12,1.3,'#a4472d')+'<path d="M6 6L28 20M6 6L20 30M6 6L34 10M11 12L24 9M10 17L26 15M9 22L23 22" stroke="#8b7e66" stroke-width=".8"/>',
+ gnat:()=>stem('M29 43C29 35 27 31 22 29','#5f6b45',2.2)+stem('M35 43C35 35 37 31 42 29','#5f6b45',2.2)+sl(20,27,.3,-60)+sl(44,27,.3,60)+pot()+fly(16,12)+fly(32,7)+fly(47,15)+fly(27,20),
+ sticky:()=>lf()+'<path d="M25 20C31 17 36 23 32 29C28 33 21 27 25 20Z" fill="#2e2a24" opacity=".78"/><path d="M33 36C38 35 41 40 37 44C34 46 30 41 33 36Z" fill="#2e2a24" opacity=".62"/><circle cx="38" cy="26" r="2.2" fill="#f4efe0" opacity=".9"/><circle cx="26" cy="40" r="1.8" fill="#f4efe0" opacity=".9"/>'+drp(32,56,'#d1c08a'),
+ aphid:()=>stem('M30 62C30 42 32 28 35 12','#5f6b45',2.6)+sl(25,29,.36,-55,'#8fae6c',GD)+sl(41,19,.32,55,'#8fae6c',GD)+[[35,14],[33.4,17],[36,18.5],[33,21.5],[35.4,23.5],[32.6,26.5],[34.8,28.5],[32,31.5]].map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="1.8" ry="1.25" fill="${i%3?'#86a855':'#2f2a24'}" stroke="#3d4f22" stroke-width=".4"/>`).join(''),
+ drop:()=>'<path d="M6 59H58" stroke="#8b7e66" stroke-width="1.4"/>'+sl(24,18,.42,-25)+sl(42,34,.4,105,'#bba450','#8a7a30')+sl(20,50,.34,78,'#ae9a4c','#7f7128')+'<path d="M48 12q3 4 0 8M53 18q3 4 0 8" stroke="#8b7e66" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+ leggy:()=>stem('M32 43C31 32 37 22 33 6','#5f6b45',1.8)+sl(27,13,.22,-60,'#8fae6c',GD)+sl(38,10,.2,60,'#8fae6c',GD)+sl(38.5,24,.16,70,'#8fae6c',GD)+sl(27,30,.14,-70,'#8fae6c',GD)+pot(),
+ mold:()=>stem('M32 43V28','#5f6b45',2.2)+sl(26,24,.32,-50)+sl(38,24,.32,50)+pot()+spk(16,32,41.5,12,1.6,1.6,W)+spk(10,32,41,10,1.4,2.2,'#fbf8ee'),
+ cold:()=>lf('#5b7a52','#3c5134')+'<path d="M24 22C31 20 36 28 31 34C27 37 21 30 24 22Z" fill="#2f3a2a" opacity=".85"/><path d="M34 38C39 37 42 44 37 48C33 50 30 43 34 38Z" fill="#2f3a2a" opacity=".78"/><g stroke="#7d9db3" stroke-width="1.8" stroke-linecap="round"><path d="M53 4v14M47 7.5l12 7M47 14.5l12-7"/></g>',
+ curl:()=>`<path d="M32 6C42 14 46 30 41 46C38 52 34 56 32 58C30 56 27 52 25.5 46C23 37 27 30 34 28C29 24 27 16 32 6Z" fill="${G}" stroke="${INK}" stroke-opacity=".6" stroke-width=".9"/><path d="M34 28C27 30 23 38 25.5 46" stroke="${GD}" stroke-width="1.8" fill="none"/><path d="M32 12C30 18 31 24 34 28" stroke="${GD}" stroke-width="1.4" fill="none"/>`,
+ pale:()=>stem('M32 43V14','#5f6b45',2.2)+stem('M32 34C29 30 26 29 23 28','#5f6b45',1.8)+stem('M32 30C35 27 38 26 41 26','#5f6b45',1.8)+sl(21,27,.36,-55)+sl(43,25,.36,55)+sl(32,11,.2,0,'#d4dfa0','#a9b86a')+pot(),
+ lawn:()=>{let o='';for(let i=0;i<15;i++){const x=5+i*3.6,h=16+((i*37)%19),l=((i*13)%9)-4;o+=blade(x,h,l,i%4==1?'#86a067':['#c9a756','#b28f45','#d6bf72'][i%3])}return o+'<path d="M3 58.5H61" stroke="#6b5440" stroke-width="2"/>'},
+ pine:()=>{let o=stem('M6 54C22 44 36 34 58 24','#6b4f38',3);for(const[x,y,c]of [[12,50,'#c09a46'],[20,45,'#c2a052'],[29,39,'#8e9f55'],[38,34,'#5a7f55'],[47,29,'#4c714a'],[55,25,'#4c714a']]){for(let a=-150;a<=-30;a+=20){const r=a*Math.PI/180;o+=`<path d="M${x} ${y}l${(Math.cos(r)*12).toFixed(1)} ${(Math.sin(r)*12).toFixed(1)}" stroke="${c}" stroke-width="1.5" stroke-linecap="round"/>`}}return o},
+ powdery:()=>lf()+[[28,22,4],[34,27,5],[29,33,4.5],[36,38,4],[31,44,3.5],[25,28,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#f3f0e4" opacity=".82"/>`).join('')+spk(30,32,32,11,19,.8,'#ffffff'),
+ holes:()=>lf()+[[27,25,3.2],[37,36,2.6],[29,44,2.2],[36,20,1.8]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--card)" stroke="#6d5128" stroke-width=".8"/>`).join('')+'<circle cx="48.5" cy="30" r="5" fill="var(--card)"/>',
+ w1:()=>'<path d="M29 4h7v36a3.5 3.5 0 0 1-7 0z" fill="#e2b896" stroke="'+INK+'" stroke-opacity=".5" stroke-width=".8"/>'+pot()+'<path d="M10 42v8M8 42h4M8 50h4" stroke="#8b7e66" stroke-width="1.2"/>',
+ w2:()=>drp(25,6)+drp(33,14)+drp(40,4)+pot(-6)+drp(24,56)+drp(39,57),
+ w3:()=>pot(-10)+'<ellipse cx="32" cy="55" rx="22" ry="5" fill="#a5654b" stroke="'+INK+'" stroke-opacity=".5" stroke-width=".8"/><ellipse cx="32" cy="54" rx="18" ry="3" fill="#7fa6bd"/><path d="M50 44q9 3 7 13" stroke="#8b7e66" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M53.5 54.5l3.5 3.5 3-4" stroke="#8b7e66" stroke-width="1.6" fill="none" stroke-linecap="round"/>'
+};
+const ico=k=>{seed=7;return `<svg viewBox="0 0 64 64" aria-hidden="true">${IC[k]()}</svg>`};
+const sprig=()=>'<svg viewBox="0 0 220 300">'+stem('M112 298C104 232 122 160 112 24','#6b5b3e',2.4)+[[266,1.2,-56,G,GD],[230,1.15,56,'#cfae4e','#9c8136'],[184,1.05,-50,G,GD],[146,.95,50,'#7e9867',GD],[104,.8,-42,G,GD],[72,.66,40,'#7e9867',GD],[32,.46,4,'#8aa374',GD]].map(([by,k,r,f,v])=>{const a=r*Math.PI/180;return sl((112+26*k*Math.sin(a)).toFixed(1),(by-26*k*Math.cos(a)).toFixed(1),k,r,f,v)}).join('')+'<rect x="86" y="246" width="52" height="15" fill="rgba(249,244,229,.9)" transform="rotate(-18 112 253)"/><rect x="128" y="40" width="34" height="11" fill="rgba(249,244,229,.9)" transform="rotate(24 145 45)"/></svg>';
+
+/* ---------- 검색 ---------- */
+const U=['천천히 살펴요','며칠 안에 조치','지금 바로 조치'];
+const KS=['전체','잎','벌레','줄기·뿌리','흙','정원'];
+const norm=s=>String(s).toLowerCase().replace(/[\s·,.~!?()'"‘’“”]/g,'');
+SX.forEach((s,i)=>{s.no=String(i+1).padStart(2,'0');s.hk=norm(s.t)+'|'+s.kw.split(' ').join('|');s.hb=norm(s.s+s.c.map(x=>x.join('')).join('')+(s.n||'')+s.a.join(''))});
+PL.forEach(p=>{p.nm=p.names.split(' ').map(norm)});
+const STOP=new Set(['식물','우리','우리집','집','왜','좀','너무','계속','갑자기','이거','이게','있어요','해요','어떻게','뭐','요','그런데','근데']);
+const GEN=new Set(['잎','잎이','잎에','잎을','잎은','잎도','잎들이','흙이','흙에','줄기','줄기가']);
+function score(s,toks){
+  let sc=0;
+  for(const t of toks){
+    if(GEN.has(t)){if(s.hk.includes(t))sc+=1;continue}
+    let v=0;
+    for(let L=t.length;L>=Math.min(2,t.length);L--){const p=t.slice(0,L);if(s.hk.includes(p))v=Math.max(v,L*3);else if(s.hb.includes(p))v=Math.max(v,L)}
+    sc+=v;
+  }
+  return sc;
+}
+const SXI=Object.fromEntries(SX.map(s=>[s.id,s]));
+let tab='전체',last=null;
+
+const urg=s=>`<span class="u u${s.u}">${[0,1,2].map(i=>`<i class="${i<=s.u?'on':''}"></i>`).join('')}<em>${U[s.u]}</em></span>`;
+const card=s=>`<button type="button" class="sx" data-id="${s.id}"><span class="sxh"><span class="sc">No. ${s.no}</span><span>${s.k}</span></span><span class="ill">${ico(s.ic)}${s.u===2?'<span class="stamp">즉시</span>':''}</span><b>${s.t}</b><small>${s.s}</small>${urg(s)}</button>`;
+const pcard=p=>`<article class="pc"><div class="pch"><span class="sc">Specimen</span><span>${p.w}</span></div><h3>${p.n}</h3><div class="lat">${LAT[p.n]||''}</div><dl><div><dt>빛</dt><dd>${p.l}</dd></div><div><dt>물</dt><dd>${p.m}</dd></div><div><dt>온도</dt><dd>${p.o}</dd></div></dl><p>${p.tip}</p><div class="rl"><span>자주 생기는 증상</span>${p.sx.map(id=>`<button type="button" class="lk" data-id="${id}">${SXI[id].t}</button>`).join('')}</div></article>`;
+
+function render(){
+  const q=$('#q').value.trim();
+  $('#clr').hidden=!q;
+  $('#tabs').hidden=!!q;
+  let list,pm=[];
+  if(q){
+    const toks=q.split(/\s+/).map(norm).filter(t=>t&&!STOP.has(t));
+    pm=PL.filter(p=>toks.some(t=>t.length>=2&&p.nm.some(n=>t.startsWith(n)||n.startsWith(t))));
+    const sc=SX.map(s=>[s,score(s,toks)+(pm.some(p=>p.sx.includes(s.id))?5:0)]);
+    const mx=Math.max(0,...sc.map(x=>x[1]));
+    list=mx?sc.filter(x=>x[1]>mx*.5).sort((a,b)=>b[1]-a[1]).map(x=>x[0]):[];
+    $('#rt').textContent=`‘${q}’ 검색 결과`;
+  }else{
+    list=SX.filter(s=>tab==='전체'||s.k===tab);
+    $('#rt').textContent='증상으로 찾기';
+  }
+  $('#rc').textContent=q&&!list.length?'':`${list.length}가지 증상`+(pm.length?` · 식물 ${pm.length}`:'');
+  $('#pr').hidden=!pm.length;
+  $('#pr').innerHTML=pm.map(pcard).join('');
+  $('#grid').innerHTML=list.map(card).join('');
+  $('#emp').hidden=!!list.length||!!pm.length;
+  $('#tabs').innerHTML=KS.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===tab}">${k}<span>${k==='전체'?SX.length:SX.filter(s=>s.k===k).length}</span></button>`).join('');
+}
+
+/* ---------- 처방전 시트 ---------- */
+const lk=t=>t.replace(/\{([a-z-]+)\}/g,(m,id)=>SXI[id]?`<button type="button" class="lk" data-id="${id}">${SXI[id].t}</button>`:'');
+function sheet(s){
+  const pls=PL.filter(p=>p.sx.includes(s.id));
+  return `<div class="shd"><span class="sc">Prescription No. ${s.no} · ${s.k}</span><button type="button" class="x" id="x" aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+  <div class="shh"><span class="ill">${ico(s.ic)}</span><div><h3 id="shT">${s.t}</h3><p class="ss">${s.s}</p>${urg(s)}${s.u===2?'<span class="stamp">즉시</span>':''}</div></div>
+  ${s.n?`<p class="nt">${s.n}</p>`:''}
+  <h4 class="rh2">먼저 확인 <span class="lat">Diagnosis</span></h4>
+  <div class="ck">${s.c.map(([a,b])=>`<div><span>${a}</span><b>${lk(b)}</b></div>`).join('')}</div>
+  <h4 class="rh2">지금 할 일 <span class="lat">Treatment</span></h4>
+  <ol class="st">${s.a.map(x=>`<li><span>${lk(x)}</span></li>`).join('')}</ol>
+  <h4 class="rh2">재발 방지 <span class="lat">Prevention</span></h4>
+  <ul class="pv">${s.p.map(x=>`<li>${x}</li>`).join('')}</ul>
+  ${s.e?`<h4 class="rh2">바로 문의 <span class="lat">Caution</span></h4><p class="esc">${lk(s.e)}</p>`:''}
+  ${pls.length?`<p class="ss" style="margin-top:14px">이 증상이 잦은 식물 · ${pls.map(p=>p.n).join(', ')}</p>`:''}
+  <div class="act"><button type="button" class="cp" data-msg="${s.id}">문의 메시지 복사</button><p>식물 전체, 증상 부위 가까이, 흙 표면 사진 3장을 함께 보내 주시면 정확하게 봐 드려요.</p></div>`;
+}
+function open(id,fromHash){
+  const s=SXI[id];if(!s)return;
+  const ov=$('#ov'),was=ov.classList.contains('on');
+  if(!was)last=document.activeElement;
+  $('#sh').innerHTML=sheet(s);
+  $('#sh').scrollTop=0;
+  ov.classList.add('on');ov.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  if(!fromHash&&location.hash.slice(1)!==id){try{was?location.replace('#'+id):(location.hash=id)}catch(e){}}
+  const x=$('#x');if(x)x.focus({preventScroll:true});
+}
+function close(fromHash){
+  const ov=$('#ov');if(!ov.classList.contains('on'))return;
+  ov.classList.remove('on');ov.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  if(!fromHash&&location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+  if(last&&last.focus)last.focus({preventScroll:true});
+  last=null;
+}
+
+/* ---------- 문의 메시지 ---------- */
+const msg=s=>['[디자인안목 식물 관리 문의]','증상: '+(s?s.t:''),'식물 이름: ','설치 장소 (실내·실외, 창가 여부): ','마지막으로 물 준 날: ','사진: 식물 전체 1장, 증상 부위 가까이 1장, 흙 표면 1장'].join('\n');
+const toast=t=>{const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.remove('on'),2800)};
+async function copy(btn,id){
+  const t=msg(SXI[id]);
+  try{await navigator.clipboard.writeText(t);toast('복사했어요. 카카오톡이나 문자에 붙여 넣어 보내 주세요')}
+  catch(err){let ta=btn.parentElement.querySelector('textarea');if(!ta){ta=document.createElement('textarea');ta.readOnly=true;ta.rows=6;ta.setAttribute('aria-label','문의 메시지');btn.insertAdjacentElement('afterend',ta)}ta.value=t;ta.focus();ta.select();toast('아래 내용을 길게 눌러 복사해 주세요')}
+}
+
+/* ---------- 계절·물주기·식물 ---------- */
+const now=new Date(),mo=now.getMonth()+1;
+const se=SEA.find(x=>x.m.includes(mo));
+$('#no').textContent=`No. ${now.getFullYear()}·${String(mo).padStart(2,'0')}`;
+$('#lm').textContent=`${now.getFullYear()}년 ${mo}월`;
+$('#sT').textContent=`${mo}월, ${se.n} 관리`;
+$('#sL').innerHTML=se.t.map(x=>`<li>${x}</li>`).join('');
+$('#wL').innerHTML=[['w1','손가락 테스트','흙에 손가락을 2~3cm 넣어 보고, 말랐을 때 줘요'],['w2','줄 땐 흠뻑','화분 밑으로 물이 흘러나올 때까지 충분히 줘요'],['w3','고인 물 버리기','받침·커버 화분에 고인 물은 30분 안에 버려요']].map(([k,b,t])=>`<li>${ico(k)}<b>${b}</b><span>${t}</span></li>`).join('');
+$('#pg').innerHTML=PL.map(pcard).join('');
+$('#fig').innerHTML=sprig();
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click',e=>{
+  if(e.target.closest('#x')){close();return}
+  const b=e.target.closest('[data-id]');
+  if(b){e.preventDefault();open(b.dataset.id);return}
+  const c=e.target.closest('[data-msg]');
+  if(c){copy(c,c.dataset.msg);return}
+  const k=e.target.closest('[data-k]');
+  if(k){tab=k.dataset.k;render();return}
+});
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('#q').addEventListener('input',render);
+$('#sf').addEventListener('submit',e=>{e.preventDefault();$('#q').blur();$('#res').scrollIntoView({behavior:'smooth'})});
+$('#clr').addEventListener('click',()=>{$('#q').value='';render();$('#q').focus()});
+$('#qk').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#q').value=b.textContent;render();$('#res').scrollIntoView({behavior:'smooth'})});
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(SXI[h])open(h,true);else close(true)});
+
+render();
+const h0=location.hash.slice(1);
+if(SXI[h0])open(h0,true);
+}
+</script>
+</body>
+</html>
